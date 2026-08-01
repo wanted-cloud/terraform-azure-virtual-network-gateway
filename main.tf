@@ -14,7 +14,9 @@ resource "azurerm_virtual_network_gateway" "this" {
   vpn_type = var.vpn_type
 
   active_active = var.active_active
-  enable_bgp    = var.enable_bgp
+  # azurerm 5.0 removed `enable_bgp` in favour of `bgp_enabled` (variable name kept
+  # for backward compatibility).
+  bgp_enabled = var.enable_bgp
 
   default_local_network_gateway_id = var.default_local_network_gateway_id != "" ? var.default_local_network_gateway_id : null
   edge_zone                        = var.edge_zone != "" ? var.edge_zone : null
